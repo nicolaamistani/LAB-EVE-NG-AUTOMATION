@@ -1,0 +1,10 @@
+hostname {{ hostname }}
+!
+router bgp {{ bgp_as }}
+ bgp log-neighbor-changes
+ !
+{% for neighbor in vicini_bgp %}
+ neighbor {{ neighbor.ip }} remote-as {{ neighbor.remote_as }}
+
+ !
+{% endfor %}

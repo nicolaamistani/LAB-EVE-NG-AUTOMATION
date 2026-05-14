@@ -1,0 +1,40 @@
+# Credenziali globali per l'accesso SSH
+credenziali_globali:
+  username: "cisco"
+  password: "cisco"
+  secret: "cisco"
+
+# Elenco scalabile dei router Cisco
+dispositivi:
+  - host: "192.168.1.117"
+    hostname: "R1"
+    bgp_as: 10                 # L'AS locale di questo router
+    vicini_bgp:
+      - ip: "192.168.1.194"    #neigh PE
+        remote_as: 100          # Il tuo remote-as richiesto
+        descrizione: "Uplink_Provider_A"
+
+  - host: "192.168.1.120"
+    hostname: "R2"
+    bgp_as: 10                 # L'AS locale del secondo router
+    vicini_bgp:
+      - ip: "192.168.1.194"    #neigh PE
+        remote_as: 100
+        descrizione: "Uplink_Provider_A"
+        
+  - host: "192.168.1.181"
+    hostname: "R3"
+    bgp_as: 100                 # L'AS locale del secondo router
+    vicini_bgp:
+      - ip: "192.168.1.194"    #neigh PE
+        remote_as: 100
+        descrizione: "Uplink_Provider_A"
+        
+  - host: "192.168.1.188"
+    hostname: "R4"
+    bgp_as: 100                 # L'AS locale del secondo router
+    vicini_bgp:
+      - ip: "192.168.1.194"    #neigh PE
+        remote_as: 100
+        descrizione: "Uplink_Provider_A"
+
